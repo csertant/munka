@@ -15,6 +15,8 @@ class SettingsProfilesScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsProfilesScreen> {
+  final _formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     super.initState();
@@ -71,60 +73,56 @@ class _SettingsScreenState extends State<SettingsProfilesScreen> {
             return SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.all(AppDimensions.paddingMedium),
-                child: Column(
-                  children: [
-                    const SizedBox(height: AppDimensions.paddingLarge),
-                    CustomCircleAvatar(
-                      iconPath: CustomIcons.fromName(
-                        isEditing ? profile!.name : '',
-                      ),
-                    ),
-                    const SizedBox(height: AppDimensions.paddingMedium),
-                    Text(
-                      isEditing ? '@${profile!.id}' : '@?',
-                      style: theme.textTheme.bodyMedium!.copyWith(
-                        color: theme.colorScheme.onTertiary,
-                      ),
-                    ),
-                    const SizedBox(height: AppDimensions.paddingSmall),
-                    CustomTextField(
-                      controller: widget.viewModel.nameController,
-                      labelText: localizations.settingsProfileName,
-                      required: true,
-                    ),
-                    const SizedBox(height: AppDimensions.paddingSmall),
-                    CustomTextField(
-                      controller: widget.viewModel.descriptionController,
-                      labelText: localizations.settingsProfileDescription,
-                    ),
-                    const SizedBox(height: AppDimensions.paddingSmall),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          AppDimensions.borderRadiusMedium,
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      const SizedBox(height: AppDimensions.paddingLarge),
+                      CustomCircleAvatar(
+                        iconPath: CustomIcons.fromName(
+                          isEditing ? profile!.name : '',
                         ),
                       ),
-                      title: Text(
-                        localizations.settingsProfileIsDefault,
-                        style: theme.textTheme.bodyMedium,
+                      const SizedBox(height: AppDimensions.paddingMedium),
+                      Text(
+                        isEditing ? '@${profile!.id}' : '@?',
+                        style: theme.textTheme.bodyMedium!.copyWith(
+                          color: theme.colorScheme.onTertiary,
+                        ),
                       ),
-                      value: widget.viewModel.isDefaultProfile,
-                      onChanged: widget.viewModel.setIsDefault,
-                    ),
-                    const SizedBox(height: AppDimensions.paddingLarge),
-                    OutlinedButton(
-                      onPressed: isEditing
-                          ? () => widget.viewModel.modifyProfile.execute()
-                          : () async {
-                              await widget.viewModel.createProfile.execute();
-                              if (context.mounted && !isEditing) {
-                                Navigator.of(context).pop();
-                              }
-                            },
-                      child: Text(localizations.buttonLabelSave),
-                    ),
-                  ],
+                      const SizedBox(height: AppDimensions.paddingSmall),
+                      CustomTextField(
+                        controller: widget.viewModel.nameController,
+                        labelText: localizations.settingsProfileName,
+                        required: true,
+                      ),
+                      const SizedBox(height: AppDimensions.paddingSmall),
+                      CustomTextField(
+                        controller: widget.viewModel.descriptionController,
+                        labelText: localizations.settingsProfileDescription,
+                      ),
+                      const SizedBox(height: AppDimensions.paddingSmall),
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppDimensions.borderRadiusMedium,
+                          ),
+                        ),
+                        title: Text(
+                          localizations.settingsProfileIsDefault,
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                        value: widget.viewModel.isDefaultProfile,
+                        onChanged: widget.viewModel.setIsDefault,
+                      ),
+                      const SizedBox(height: AppDimensions.paddingLarge),
+                      OutlinedButton(
+                        onPressed: () => _onButtonPressed(context),
+                        child: Text(localizations.buttonLabelSave),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
@@ -132,6 +130,20 @@ class _SettingsScreenState extends State<SettingsProfilesScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _onButtonPressed(BuildContext context) async {
+    final isEditing = widget.viewModel.isEditing;
+    if (_formKey.currentState?.validate() ?? false) {
+      if (isEditing) {
+        await widget.viewModel.modifyProfile.execute();
+      } else {
+        await widget.viewModel.createProfile.execute();
+        if (context.mounted && !isEditing) {
+          Navigator.of(context).pop();
+        }
+      }
+    }
   }
 
   void _onCreateProfileResult() {

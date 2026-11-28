@@ -15,6 +15,8 @@ class ControlEntriesScreen extends StatefulWidget {
 }
 
 class _ControlEntriesScreenState extends State<ControlEntriesScreen> {
+  final _formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     super.initState();
@@ -69,48 +71,43 @@ class _ControlEntriesScreenState extends State<ControlEntriesScreen> {
         child: ListenableBuilder(
           listenable: widget.viewModel,
           builder: (context, child) {
-            final isEditing = widget.viewModel.isEditing;
             return SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.all(AppDimensions.paddingMedium),
-                child: Column(
-                  children: [
-                    CustomTextField(
-                      controller: widget.viewModel.projectController,
-                      labelText: localizations.controlEntryProject,
-                    ),
-                    const SizedBox(height: AppDimensions.paddingSmall),
-                    CustomTextField(
-                      controller: widget.viewModel.notesController,
-                      labelText: localizations.controlEntryNotes,
-                    ),
-                    const SizedBox(height: AppDimensions.paddingSmall),
-                    CustomDateTimeField(
-                      labelText: localizations.controlEntryStartedAt,
-                      required: true,
-                      initialValue: widget.viewModel.startedAt,
-                      onChanged: widget.viewModel.setStartedAt,
-                    ),
-                    const SizedBox(height: AppDimensions.paddingSmall),
-                    CustomDateTimeField(
-                      labelText: localizations.controlEntryEndedAt,
-                      required: true,
-                      initialValue: widget.viewModel.endedAt,
-                      onChanged: widget.viewModel.setEndedAt,
-                    ),
-                    const SizedBox(height: AppDimensions.paddingLarge),
-                    OutlinedButton(
-                      onPressed: isEditing
-                          ? () => widget.viewModel.modifyTimeEntry.execute()
-                          : () async {
-                              await widget.viewModel.createTimeEntry.execute();
-                              if (context.mounted && !isEditing) {
-                                Navigator.of(context).pop();
-                              }
-                            },
-                      child: Text(localizations.buttonLabelSave),
-                    ),
-                  ],
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      CustomTextField(
+                        controller: widget.viewModel.projectController,
+                        labelText: localizations.controlEntryProject,
+                      ),
+                      const SizedBox(height: AppDimensions.paddingSmall),
+                      CustomTextField(
+                        controller: widget.viewModel.notesController,
+                        labelText: localizations.controlEntryNotes,
+                      ),
+                      const SizedBox(height: AppDimensions.paddingSmall),
+                      CustomDateTimeField(
+                        labelText: localizations.controlEntryStartedAt,
+                        required: true,
+                        initialValue: widget.viewModel.startedAt,
+                        onChanged: widget.viewModel.setStartedAt,
+                      ),
+                      const SizedBox(height: AppDimensions.paddingSmall),
+                      CustomDateTimeField(
+                        labelText: localizations.controlEntryEndedAt,
+                        required: true,
+                        initialValue: widget.viewModel.endedAt,
+                        onChanged: widget.viewModel.setEndedAt,
+                      ),
+                      const SizedBox(height: AppDimensions.paddingLarge),
+                      OutlinedButton(
+                        onPressed: () => _onButtonPressed(context),
+                        child: Text(localizations.buttonLabelSave),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
@@ -118,6 +115,20 @@ class _ControlEntriesScreenState extends State<ControlEntriesScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _onButtonPressed(BuildContext context) async {
+    final isEditing = widget.viewModel.isEditing;
+    if (_formKey.currentState?.validate() ?? false) {
+      if (isEditing) {
+        await widget.viewModel.modifyTimeEntry.execute();
+      } else {
+        await widget.viewModel.createTimeEntry.execute();
+        if (context.mounted && !isEditing) {
+          Navigator.of(context).pop();
+        }
+      }
+    }
   }
 
   void _onCreateTimeEntryResult() {
