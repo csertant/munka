@@ -20,8 +20,10 @@ class TimeEntryTile extends StatelessWidget {
       timeEntry.startedAt,
       timeEntry.endedAt!,
     );
-    final formattedStartEnd =
-        '${AppDateFormat.yMMddHHmm.format(timeEntry.startedAt)} - ${AppDateFormat.yMMddHHmm.format(timeEntry.endedAt!)}';
+    final formattedStartEnd = [
+      AppDateFormat.yMMddHHmm.format(timeEntry.startedAt),
+      AppDateFormat.yMMddHHmm.format(timeEntry.endedAt!),
+    ].join(' - ');
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(

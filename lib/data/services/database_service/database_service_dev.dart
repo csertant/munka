@@ -39,7 +39,23 @@ final List<TimeEntry> exampleRecentEntries = [
     project: 'Example Project B',
     notes: 'Example Notes 3',
     startedAt: DateTime.now().subtract(const Duration(minutes: 65)),
-    endedAt: DateTime.now().subtract(const Duration(minutes: 5)),
+    endedAt: DateTime.now().subtract(const Duration(minutes: 60)),
+  ),
+  TimeEntry(
+    id: 4,
+    profileId: 1,
+    project: 'Example Project C',
+    notes: 'Example Notes 4',
+    startedAt: DateTime.now().subtract(const Duration(minutes: 120)),
+    endedAt: DateTime.now().subtract(const Duration(minutes: 110)),
+  ),
+  TimeEntry(
+    id: 5,
+    profileId: 1,
+    project: 'Example Project D',
+    notes: 'Example Notes 5',
+    startedAt: DateTime.now().subtract(const Duration(days: 1, minutes: 30)),
+    endedAt: DateTime.now().subtract(const Duration(days: 1)),
   ),
 ];
 
@@ -109,6 +125,16 @@ class DatabaseServiceDev implements DatabaseService {
     return Stream.value(
       exampleRecentEntries
           .where((entry) => entry.profileId == profileId)
+          .take(3)
+          .toList(),
+    );
+  }
+
+  @override
+  Stream<List<TimeEntry>> watchAllEntries({required Id profileId}) {
+    return Stream.value(
+      exampleRecentEntries
+          .where((entry) => entry.profileId == profileId)
           .toList(),
     );
   }
@@ -126,6 +152,15 @@ class DatabaseServiceDev implements DatabaseService {
   Future<Result<List<TimeEntry>>> getRecentEntries({
     required Id profileId,
   }) async {
+    final entries = exampleRecentEntries
+        .where((entry) => entry.profileId == profileId)
+        .take(3)
+        .toList();
+    return Result.ok(entries);
+  }
+
+  @override
+  Future<Result<List<TimeEntry>>> getAllEntries({required Id profileId}) async {
     final entries = exampleRecentEntries
         .where((entry) => entry.profileId == profileId)
         .toList();

@@ -26,6 +26,11 @@ class TimeEntriesRepositoryLocal extends TimeEntriesRepository {
   }
 
   @override
+  Future<Result<List<TimeEntry>>> getAllEntries({required Id profileId}) {
+    return _databaseService.getAllEntries(profileId: profileId);
+  }
+
+  @override
   Future<Result<TimeEntry>> getTimeEntryById({required Id timeEntryId}) {
     return _databaseService.getTimeEntryById(timeEntryId: timeEntryId);
   }
@@ -38,6 +43,11 @@ class TimeEntriesRepositoryLocal extends TimeEntriesRepository {
   @override
   Stream<List<TimeEntry>> watchRecentEntries({required Id profileId}) {
     return _databaseService.watchRecentEntries(profileId: profileId);
+  }
+
+  @override
+  Stream<List<TimeEntry>> watchAllEntries({required Id profileId}) {
+    return _databaseService.watchAllEntries(profileId: profileId);
   }
 
   @override

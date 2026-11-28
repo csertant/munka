@@ -18,7 +18,7 @@ class StatsViewModel extends ChangeNotifier {
 
     _sessionManager.addListener(_onSessionChanged);
     _timeEntriesSubscription = _timeEntriesRepository
-        .watchRecentEntries(profileId: _sessionManager.profileId!)
+        .watchAllEntries(profileId: _sessionManager.profileId!)
         .listen(_onTimeEntriesChanged);
 
     unawaited(load.execute());
@@ -45,7 +45,16 @@ class StatsViewModel extends ChangeNotifier {
       if (profileId == null) {
         return Result.error(NotFoundError('No active session found'));
       } else {
-        return const Result.ok(null);
+        final timeEntriesResult = await _timeEntriesRepository.getAllEntries(
+          profileId: _sessionManager.profileId!,
+        );
+        switch (timeEntriesResult) {
+          case Ok<List<TimeEntry>>():
+            _timeEntries = timeEntriesResult.value;
+            return const Result.ok(null);
+          case Error<List<TimeEntry>>():
+            return Result.error(timeEntriesResult.error);
+        }
       }
     } finally {
       notifyListeners();
@@ -83,13 +92,21 @@ class StatsViewModel extends ChangeNotifier {
 
       case StatsGranularity.week:
         final range = AppDateUtils.weekRange(_pageOffset);
-        return '${AppDateFormat.MMdd.format(range.start)} - '
-            '${AppDateFormat.MMdd.format(range.end.subtract(const Duration(days: 1)))}';
+        return [
+          AppDateFormat.MMdd.format(range.start),
+          AppDateFormat.MMdd.format(
+            range.end.subtract(const Duration(days: 1)),
+          ),
+        ].join(' - ');
 
       case StatsGranularity.month:
         final range = AppDateUtils.threeMonthRange(_pageOffset);
-        return '${AppDateFormat.yMMM.format(range.start)} - '
-            '${AppDateFormat.yMMM.format(range.end.subtract(const Duration(days: 1)))}';
+        return [
+          AppDateFormat.yMMM.format(range.start),
+          AppDateFormat.yMMM.format(
+            range.end.subtract(const Duration(days: 1)),
+          ),
+        ].join(' - ');
 
       case StatsGranularity.year:
         final range = AppDateUtils.threeYearRange(_pageOffset);
@@ -199,7 +216,7 @@ class StatsViewModel extends ChangeNotifier {
   Future<void> _onSessionChanged() async {
     await _timeEntriesSubscription?.cancel();
     _timeEntriesSubscription = _timeEntriesRepository
-        .watchRecentEntries(profileId: _sessionManager.profileId!)
+        .watchAllEntries(profileId: _sessionManager.profileId!)
         .listen((_) {
           notifyListeners();
         });

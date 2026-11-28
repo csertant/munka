@@ -17,7 +17,7 @@ class ShareViewModel extends ChangeNotifier {
 
     _sessionManager.addListener(_onSessionChanged);
     _timeEntriesSubscription = _timeEntriesRepository
-        .watchRecentEntries(profileId: _sessionManager.profileId!)
+        .watchAllEntries(profileId: _sessionManager.profileId!)
         .listen((entries) {
           _timeEntries = entries;
           notifyListeners();
@@ -43,7 +43,7 @@ class ShareViewModel extends ChangeNotifier {
       if (profileId == null) {
         return Result.error(NotFoundError('No active session found'));
       }
-      final timeEntriesResult = await _timeEntriesRepository.getRecentEntries(
+      final timeEntriesResult = await _timeEntriesRepository.getAllEntries(
         profileId: _sessionManager.profileId!,
       );
       switch (timeEntriesResult) {
@@ -77,7 +77,7 @@ class ShareViewModel extends ChangeNotifier {
   Future<void> _onSessionChanged() async {
     await _timeEntriesSubscription.cancel();
     _timeEntriesSubscription = _timeEntriesRepository
-        .watchRecentEntries(profileId: _sessionManager.profileId!)
+        .watchAllEntries(profileId: _sessionManager.profileId!)
         .listen((entries) {
           _timeEntries = entries;
           notifyListeners();

@@ -69,6 +69,11 @@ class DatabaseServiceProd implements DatabaseService {
   }
 
   @override
+  Stream<List<TimeEntry>> watchAllEntries({required Id profileId}) {
+    return _database.watchAllEntries(profileId: profileId);
+  }
+
+  @override
   Future<Result<TimeEntry?>> getActiveEntry({required Id profileId}) {
     return guard(() => _database.getActiveEntry(profileId: profileId));
   }
@@ -76,6 +81,11 @@ class DatabaseServiceProd implements DatabaseService {
   @override
   Future<Result<List<TimeEntry>>> getRecentEntries({required Id profileId}) {
     return guard(() => _database.getRecentEntries(profileId: profileId));
+  }
+
+  @override
+  Future<Result<List<TimeEntry>>> getAllEntries({required Id profileId}) {
+    return guard(() => _database.getAllEntries(profileId: profileId));
   }
 
   @override

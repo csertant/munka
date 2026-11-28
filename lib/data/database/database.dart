@@ -153,6 +153,16 @@ class AppDatabase extends _$AppDatabase {
           ..where(
             (tbl) => tbl.profileId.equals(profileId) & tbl.endedAt.isNotNull(),
           )
+          ..limit(3)
+          ..orderBy([(tbl) => OrderingTerm.desc(tbl.startedAt)]))
+        .watch();
+  }
+
+  Stream<List<TimeEntry>> watchAllEntries({required Id profileId}) {
+    return (select(timeEntries)
+          ..where(
+            (tbl) => tbl.profileId.equals(profileId) & tbl.endedAt.isNotNull(),
+          )
           ..orderBy([(tbl) => OrderingTerm.desc(tbl.startedAt)]))
         .watch();
   }
@@ -167,6 +177,16 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<List<TimeEntry>> getRecentEntries({required Id profileId}) {
+    return (select(timeEntries)
+          ..where(
+            (tbl) => tbl.profileId.equals(profileId) & tbl.endedAt.isNotNull(),
+          )
+          ..limit(3)
+          ..orderBy([(tbl) => OrderingTerm.desc(tbl.startedAt)]))
+        .get();
+  }
+
+  Future<List<TimeEntry>> getAllEntries({required Id profileId}) {
     return (select(timeEntries)
           ..where(
             (tbl) => tbl.profileId.equals(profileId) & tbl.endedAt.isNotNull(),

@@ -15,8 +15,10 @@ abstract class DatabaseService {
 
   Stream<TimeEntry?> watchActiveEntry({required Id profileId});
   Stream<List<TimeEntry>> watchRecentEntries({required Id profileId});
+  Stream<List<TimeEntry>> watchAllEntries({required Id profileId});
   Future<Result<TimeEntry?>> getActiveEntry({required Id profileId});
   Future<Result<List<TimeEntry>>> getRecentEntries({required Id profileId});
+  Future<Result<List<TimeEntry>>> getAllEntries({required Id profileId});
   Future<Result<TimeEntry>> getTimeEntryById({required Id timeEntryId});
   Future<Result<void>> saveEntry({required TimeEntriesCompanion entry});
   Future<Result<void>> removeEntry({required Id timeEntryId});
