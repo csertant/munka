@@ -39,6 +39,7 @@ GoRouter router() => GoRouter(
                 final viewModel = StatsViewModel(
                   sessionManager: context.read<SessionManager>(),
                   timeEntriesRepository: context.read<TimeEntriesRepository>(),
+                  settingsRepository: context.read<SettingsRepository>(),
                 );
                 return StatsScreen(viewModel: viewModel);
               },

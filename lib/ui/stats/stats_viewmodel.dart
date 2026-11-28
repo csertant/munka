@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/database/database.dart';
 import '../../data/managers/session/session_manager.dart';
+import '../../data/repositories/settings/settings_repository.dart';
 import '../../data/repositories/timeentries/timeentries_repository.dart';
 import '../../domain/models/models.dart';
 import '../../utils/utils.dart';
@@ -12,6 +13,7 @@ class StatsViewModel extends ChangeNotifier {
   StatsViewModel({
     required this._sessionManager,
     required this._timeEntriesRepository,
+    required this._settingsRepository,
     this._granularity = StatsGranularity.week,
   }) {
     load = Command0(_load);
@@ -26,6 +28,7 @@ class StatsViewModel extends ChangeNotifier {
 
   final SessionManager _sessionManager;
   final TimeEntriesRepository _timeEntriesRepository;
+  final SettingsRepository _settingsRepository;
   StreamSubscription<List<TimeEntry>>? _timeEntriesSubscription;
 
   List<TimeEntry> _timeEntries = [];
@@ -84,6 +87,7 @@ class StatsViewModel extends ChangeNotifier {
   }
 
   String get summaryTitle {
+    final languageCode = _settingsRepository.appSettings.languageCode;
     switch (_granularity) {
       case StatsGranularity.day:
         final now = DateTime.now();
@@ -102,9 +106,13 @@ class StatsViewModel extends ChangeNotifier {
       case StatsGranularity.month:
         final range = AppDateUtils.threeMonthRange(_pageOffset);
         return [
-          AppDateFormat.yMMM.format(range.start),
-          AppDateFormat.yMMM.format(
+          AppDateUtils.localizedYearMonthAbbreviation(
+            range.start,
+            languageCode,
+          ),
+          AppDateUtils.localizedYearMonthAbbreviation(
             range.end.subtract(const Duration(days: 1)),
+            languageCode,
           ),
         ].join(' - ');
 
@@ -115,6 +123,7 @@ class StatsViewModel extends ChangeNotifier {
   }
 
   List<StatsBucket> get buckets {
+    final languageCode = _settingsRepository.appSettings.languageCode;
     switch (_granularity) {
       case StatsGranularity.day:
         final now = DateTime.now();
@@ -124,7 +133,10 @@ class StatsViewModel extends ChangeNotifier {
         return [
           StatsBucket(
             index: 0,
-            label: AppDateFormat.MMdd.format(start),
+            label: [
+              AppDateUtils.localizedDayAbbreviation(start, languageCode),
+              AppDateFormat.MMdd.format(start),
+            ].join('.\n'),
             hours: hours,
             start: start,
             end: end,
@@ -138,7 +150,10 @@ class StatsViewModel extends ChangeNotifier {
           final dayEnd = dayStart.add(const Duration(days: 1));
           return StatsBucket(
             index: i,
-            label: AppDateFormat.MMdd.format(dayStart),
+            label: [
+              AppDateUtils.localizedDayAbbreviation(dayStart, languageCode),
+              AppDateFormat.MMdd.format(dayStart),
+            ].join('.\n'),
             hours: _sumOverlapHours(dayStart, dayEnd),
             start: dayStart,
             end: dayEnd,
@@ -154,7 +169,10 @@ class StatsViewModel extends ChangeNotifier {
           final monthEnd = DateTime(year, month + 1);
           return StatsBucket(
             index: i,
-            label: AppDateFormat.yMMM.format(monthStart),
+            label: AppDateUtils.localizedYearMonthAbbreviation(
+              monthStart,
+              languageCode,
+            ),
             hours: _sumOverlapHours(monthStart, monthEnd),
             start: monthStart,
             end: monthEnd,

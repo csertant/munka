@@ -1,18 +1,23 @@
 import 'package:intl/intl.dart';
 
+import '../domain/models/models.dart';
 import 'types.dart';
 
 abstract final class AppDateFormat {
   static final yMMdd = DateFormat('y. MM. dd.');
   static final yMMddHHmm = DateFormat('y. MM. dd. HH:mm');
 
-  static final yMMM = DateFormat('y. MMM.');
+  static final hungarianYearMonthAbbreviation = DateFormat('y. MMM', 'hu');
+  static final englishYearMonthAbbreviation = DateFormat('y. MMM.', 'en');
   // Keep naming consistent with the intl package's formatting patterns.
   // ignore: non_constant_identifier_names
   static final MMdd = DateFormat('MM. dd.');
   // Keep naming consistent with the intl package's formatting patterns.
   // ignore: non_constant_identifier_names
   static final HHmm = DateFormat('HH:mm');
+
+  static final hungarianDayAbbreviation = DateFormat.E('hu');
+  static final englishDayAbbreviation = DateFormat.E('en');
 }
 
 abstract final class AppDateUtils {
@@ -77,6 +82,29 @@ abstract final class AppDateUtils {
     final endYear = now.year + (offset * 3);
     final startYear = endYear - 2;
     return (start: DateTime(startYear), end: DateTime(endYear + 1));
+  }
+
+  static String localizedDayAbbreviation(DateTime date, String languageCode) {
+    switch (languageCode) {
+      case AppLanguage.en:
+        return AppDateFormat.englishDayAbbreviation.format(date);
+      case AppLanguage.hu:
+      default:
+        return AppDateFormat.hungarianDayAbbreviation.format(date);
+    }
+  }
+
+  static String localizedYearMonthAbbreviation(
+    DateTime date,
+    String languageCode,
+  ) {
+    switch (languageCode) {
+      case AppLanguage.en:
+        return AppDateFormat.englishYearMonthAbbreviation.format(date);
+      case AppLanguage.hu:
+      default:
+        return AppDateFormat.hungarianYearMonthAbbreviation.format(date);
+    }
   }
 
   static DateTime firstPossibleDate() {
