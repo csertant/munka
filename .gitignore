@@ -2,6 +2,7 @@
 keystore/
 android/key.properties
 android/release-keystore.jks
+android/fastlane/munka-fastlane-5349236e5936.json
 ios/fastlane/*.p8
 ios/*.mobileprovision
 *.p12
