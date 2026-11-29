@@ -1,0 +1,3 @@
+package_name("hu.munkaapp.munka")
+
+json_key_file("fastlane/play-store-service-account.json")
