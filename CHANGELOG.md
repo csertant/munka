@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.1] - 2026-11-30
+
+### Fixed
+
+- Buttons not visible on DatePickers and TimePickers.
+- Dial hands not visible on TimePickers.
+- Wrong DateTime format in filenames when exporting to CSV.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

@@ -157,6 +157,59 @@ abstract final class AppTheme {
     }),
   );
 
+  static final _lightCancelButtonStyle = ButtonStyle(
+    backgroundColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.pressed) ||
+          states.contains(WidgetState.hovered)) {
+        return AppColors.lightColorScheme.shadow;
+      }
+
+      return null;
+    }),
+    foregroundColor: WidgetStatePropertyAll<Color>(
+      AppColors.lightColorScheme.onSurface,
+    ),
+  );
+
+  static final _darkCancelButtonStyle = ButtonStyle(
+    backgroundColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.pressed) ||
+          states.contains(WidgetState.hovered)) {
+        return AppColors.darkColorScheme.shadow;
+      }
+      return null;
+    }),
+    foregroundColor: WidgetStatePropertyAll<Color>(
+      AppColors.darkColorScheme.onSurface,
+    ),
+  );
+
+  static final _lightConfirmButtonStyle = ButtonStyle(
+    backgroundColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.pressed) ||
+          states.contains(WidgetState.hovered)) {
+        return AppColors.lightColorScheme.shadow;
+      }
+      return null;
+    }),
+    foregroundColor: WidgetStatePropertyAll<Color>(
+      AppColors.lightColorScheme.onTertiary,
+    ),
+  );
+
+  static final _darkConfirmButtonStyle = ButtonStyle(
+    backgroundColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.pressed) ||
+          states.contains(WidgetState.hovered)) {
+        return AppColors.darkColorScheme.shadow;
+      }
+      return null;
+    }),
+    foregroundColor: WidgetStatePropertyAll<Color>(
+      AppColors.darkColorScheme.onTertiary,
+    ),
+  );
+
   static final _ligthTextSelectionTheme = TextSelectionThemeData(
     cursorColor: AppColors.lightColorScheme.onSecondary,
     selectionColor: AppColors.lightColorScheme.shadow,
@@ -184,6 +237,15 @@ abstract final class AppTheme {
     switchTheme: _lightSwitchTheme,
     textTheme: _textTheme,
     textSelectionTheme: _ligthTextSelectionTheme,
+    datePickerTheme: DatePickerThemeData(
+      cancelButtonStyle: _lightCancelButtonStyle,
+      confirmButtonStyle: _lightConfirmButtonStyle,
+    ),
+    timePickerTheme: TimePickerThemeData(
+      cancelButtonStyle: _lightCancelButtonStyle,
+      confirmButtonStyle: _lightConfirmButtonStyle,
+      dialHandColor: AppColors.lightColorScheme.onTertiary,
+    ),
   );
 
   static ThemeData darkTheme = ThemeData(
@@ -201,5 +263,14 @@ abstract final class AppTheme {
     switchTheme: _darkSwitchTheme,
     textTheme: _textTheme,
     textSelectionTheme: _darkTextSelectionTheme,
+    datePickerTheme: DatePickerThemeData(
+      cancelButtonStyle: _darkCancelButtonStyle,
+      confirmButtonStyle: _darkConfirmButtonStyle,
+    ),
+    timePickerTheme: TimePickerThemeData(
+      cancelButtonStyle: _darkCancelButtonStyle,
+      confirmButtonStyle: _darkConfirmButtonStyle,
+      dialHandColor: AppColors.darkColorScheme.onTertiary,
+    ),
   );
 }
