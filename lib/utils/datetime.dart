@@ -6,6 +6,7 @@ import 'types.dart';
 abstract final class AppDateFormat {
   static final yMMdd = DateFormat('y. MM. dd.');
   static final yMMddHHmm = DateFormat('y. MM. dd. HH:mm');
+  static final yMMDDHHmmForExport = DateFormat('y_MM_dd_HH_mm');
 
   static final hungarianYearMonthAbbreviation = DateFormat('y. MMM', 'hu');
   static final englishYearMonthAbbreviation = DateFormat('y. MMM.', 'en');

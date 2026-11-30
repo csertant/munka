@@ -11,7 +11,7 @@ class CsvServiceConfig {
   static final defaults = CsvServiceConfig(
     fieldDelimiter: ';',
     fileNameProvider: (timestamp) =>
-        'munka_${AppDateFormat.yMMddHHmm.format(timestamp)}.csv',
+        'munka_${AppDateFormat.yMMDDHHmmForExport.format(timestamp)}.csv',
     mimeType: 'text/csv',
     schemaVersion: 1,
   );
