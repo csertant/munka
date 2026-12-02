@@ -30,6 +30,7 @@ class StatsSummary extends StatelessWidget {
       padding: const EdgeInsets.all(AppDimensions.paddingMedium),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        spacing: AppDimensions.paddingMedium,
         children: [
           CustomIconButton.normal(
             onTap: stepBackward,

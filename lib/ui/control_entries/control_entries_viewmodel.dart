@@ -17,7 +17,7 @@ class ControlEntriesViewModel extends ChangeNotifier {
     load = Command0(_load);
     createTimeEntry = Command0(_createTimeEntry);
     modifyTimeEntry = Command0(_modifyTimeEntry);
-
+    removeTimeEntry = Command0(_removeTimeEntry);
     _sessionManager.addListener(_onSessionChanged);
 
     unawaited(load.execute());
@@ -36,6 +36,7 @@ class ControlEntriesViewModel extends ChangeNotifier {
   late Command0<void> load;
   late Command0<void> createTimeEntry;
   late Command0<void> modifyTimeEntry;
+  late Command0<void> removeTimeEntry;
 
   bool get isEditing => _timeEntryId != null;
   TimeEntry? get timeEntry => _timeEntry;
@@ -98,7 +99,7 @@ class ControlEntriesViewModel extends ChangeNotifier {
 
   Future<Result<void>> _modifyTimeEntry() async {
     try {
-      if (_startedAt == null || _endedAt == null) {
+      if (!isEditing || _startedAt == null || _endedAt == null) {
         return Result.error(
           ValidationError('Start and end time are required.'),
         );
@@ -111,6 +112,17 @@ class ControlEntriesViewModel extends ChangeNotifier {
           endedAt: Value(_endedAt),
         ),
       );
+    } finally {
+      notifyListeners();
+    }
+  }
+
+  Future<Result<void>> _removeTimeEntry() async {
+    try {
+      if (!isEditing) {
+        return Result.error(ValidationError('No time entry to remove.'));
+      }
+      return await _timeEntriesRepository.removeEntry(entryId: timeEntry!.id);
     } finally {
       notifyListeners();
     }

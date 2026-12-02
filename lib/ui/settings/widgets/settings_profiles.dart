@@ -55,18 +55,17 @@ class SettingsProfiles extends StatelessWidget {
       children: [
         Align(
           child: Column(
+            spacing: AppDimensions.paddingSmall,
             children: [
               CustomCircleAvatar(iconPath: CustomIcons.fromName(profile.name)),
-              const SizedBox(height: AppDimensions.paddingMedium),
+              const SizedBox(height: AppDimensions.paddingSmall),
               Text(
                 '@${selectedProfile.id}',
                 style: theme.textTheme.bodyMedium!.copyWith(
                   color: theme.colorScheme.onTertiary,
                 ),
               ),
-              const SizedBox(height: AppDimensions.paddingSmall),
               Text(profile.name, style: theme.textTheme.titleLarge),
-              const SizedBox(height: AppDimensions.paddingSmall),
               Text(
                 profile.description ??
                     AppLocalizations.of(context)!.settingsProfileNoDescription,
@@ -104,13 +103,13 @@ class SettingsProfiles extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(AppDimensions.paddingMedium),
           child: Row(
+            spacing: AppDimensions.paddingMedium,
             children: [
               CustomCircleAvatar(
                 iconPath: CustomIcons.fromName(profile.name),
                 padding: const EdgeInsets.all(AppDimensions.paddingSmall),
                 size: AppDimensions.avatarSizeSmall,
               ),
-              const SizedBox(width: AppDimensions.paddingMedium),
               Expanded(
                 child: Text(profile.name, style: theme.textTheme.titleMedium),
               ),
@@ -142,9 +141,9 @@ class SettingsProfiles extends StatelessWidget {
           padding: const EdgeInsets.all(AppDimensions.paddingMedium),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
+            spacing: AppDimensions.paddingMedium,
             children: [
               const CustomIcon(iconPath: CustomIcons.userAdd),
-              const SizedBox(width: AppDimensions.paddingMedium),
               Text(localizations.settingsProfileNewProfile),
             ],
           ),

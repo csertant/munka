@@ -32,6 +32,7 @@ class ControlButtons extends StatelessWidget {
       padding: const EdgeInsets.all(AppDimensions.paddingMedium),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
+        spacing: AppDimensions.paddingMedium,
         children: [
           ValueListenableBuilder<bool>(
             valueListenable: viewModel.isTracking,
@@ -52,14 +53,12 @@ class ControlButtons extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(width: AppDimensions.paddingMedium),
           CustomIconButton.redirectInApp(
             iconPath: CustomIcons.add,
             tooltip: localizations.buttonLabelAdd,
             route: Routes.controlEntriesNew,
             context: context,
           ),
-          const SizedBox(width: AppDimensions.paddingMedium),
           CustomIconButton.redirectInApp(
             iconPath: CustomIcons.list,
             tooltip: localizations.controlListButtonLabel,
@@ -83,12 +82,12 @@ class ControlButtons extends StatelessWidget {
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
+        spacing: AppDimensions.paddingMedium,
         children: [
           CustomTextField(
             controller: projectController,
             labelText: localizations.controlProjectLabel,
           ),
-          const SizedBox(height: AppDimensions.paddingMedium),
           CustomTextField(
             controller: notesController,
             labelText: localizations.controlNotesLabel,

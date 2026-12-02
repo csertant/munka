@@ -24,6 +24,8 @@
     "errorWhileCreatingTimeEntry": "An error occurred while creating the time entry.",
     "controlEntriesTimeEntryModified": "Time entry modified.",
     "errorWhileModifyingTimeEntry": "An error occurred while modifying the time entry.",
+    "controlEntriesTimeEntryRemoved": "Time entry removed.",
+    "errorWhileRemovingTimeEntry": "An error occurred while removing the time entry.",
     "controlEntryProject": "Project",
     "controlEntryNotes": "Notes",
     "controlEntryTags": "Tags",

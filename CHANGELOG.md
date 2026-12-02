@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-12-02
+
+### Added
+
+### Fixed
+
+- Use spacing instead of multiple SizedBoxes in Rows and Columns.
+
 ## [1.0.1] - 2026-11-30
 
 ### Fixed

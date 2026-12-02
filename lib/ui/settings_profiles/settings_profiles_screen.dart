@@ -76,32 +76,30 @@ class _SettingsScreenState extends State<SettingsProfilesScreen> {
                 child: Form(
                   key: _formKey,
                   child: Column(
+                    spacing: AppDimensions.paddingSmall,
                     children: [
-                      const SizedBox(height: AppDimensions.paddingLarge),
+                      const SizedBox(height: AppDimensions.paddingMedium),
                       CustomCircleAvatar(
                         iconPath: CustomIcons.fromName(
                           isEditing ? profile!.name : '',
                         ),
                       ),
-                      const SizedBox(height: AppDimensions.paddingMedium),
+                      const SizedBox(height: AppDimensions.paddingSmall),
                       Text(
                         isEditing ? '@${profile!.id}' : '@?',
                         style: theme.textTheme.bodyMedium!.copyWith(
                           color: theme.colorScheme.onTertiary,
                         ),
                       ),
-                      const SizedBox(height: AppDimensions.paddingSmall),
                       CustomTextField(
                         controller: widget.viewModel.nameController,
                         labelText: localizations.settingsProfileName,
                         required: true,
                       ),
-                      const SizedBox(height: AppDimensions.paddingSmall),
                       CustomTextField(
                         controller: widget.viewModel.descriptionController,
                         labelText: localizations.settingsProfileDescription,
                       ),
-                      const SizedBox(height: AppDimensions.paddingSmall),
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
                         shape: RoundedRectangleBorder(
@@ -116,9 +114,9 @@ class _SettingsScreenState extends State<SettingsProfilesScreen> {
                         value: widget.viewModel.isDefaultProfile,
                         onChanged: widget.viewModel.setIsDefault,
                       ),
-                      const SizedBox(height: AppDimensions.paddingLarge),
+                      const SizedBox(height: AppDimensions.paddingMedium),
                       OutlinedButton(
-                        onPressed: () => _onButtonPressed(context),
+                        onPressed: () => _onSaveButtonPressed(context),
                         child: Text(localizations.buttonLabelSave),
                       ),
                     ],
@@ -132,7 +130,7 @@ class _SettingsScreenState extends State<SettingsProfilesScreen> {
     );
   }
 
-  Future<void> _onButtonPressed(BuildContext context) async {
+  Future<void> _onSaveButtonPressed(BuildContext context) async {
     final isEditing = widget.viewModel.isEditing;
     if (_formKey.currentState?.validate() ?? false) {
       if (isEditing) {

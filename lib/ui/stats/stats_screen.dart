@@ -43,6 +43,7 @@ class _StatsScreenState extends State<StatsScreen> {
           builder: (context, child) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppDimensions.paddingMedium,
               children: [
                 StatsSummary(
                   title: widget.viewModel.summaryTitle,
@@ -51,7 +52,6 @@ class _StatsScreenState extends State<StatsScreen> {
                   stepForward: widget.viewModel.stepForward,
                   canGoForward: widget.viewModel.canGoForward,
                 ),
-                const SizedBox(height: AppDimensions.paddingMedium),
                 Expanded(
                   child: StatsChart(
                     buckets: widget.viewModel.buckets,
@@ -61,7 +61,6 @@ class _StatsScreenState extends State<StatsScreen> {
                     maxHours: widget.viewModel.maxHours,
                   ),
                 ),
-                const SizedBox(height: AppDimensions.paddingMedium),
                 StatsGranularityButton(
                   granularity: widget.viewModel.granularity,
                   onGranularityChanged: widget.viewModel.setGranularity,

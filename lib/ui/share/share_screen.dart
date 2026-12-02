@@ -70,18 +70,17 @@ class _ShareScreenState extends State<ShareScreen> {
                 padding: const EdgeInsets.all(AppDimensions.paddingMedium),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
+                  spacing: AppDimensions.paddingLarge,
                   children: [
                     const CustomIcon(
                       iconPath: CustomIcons.share,
                       size: AppDimensions.iconSizeLarge,
                     ),
-                    const SizedBox(height: AppDimensions.paddingLarge),
                     Text(
                       localizations.shareDetails,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
-                    const SizedBox(height: AppDimensions.paddingLarge),
                     OutlinedButton(
                       onPressed:
                           widget.viewModel.exportTimeEntriesToCsv.execute,

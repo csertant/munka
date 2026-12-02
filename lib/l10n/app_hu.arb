@@ -24,6 +24,8 @@
     "errorWhileCreatingTimeEntry": "Hiba történt a munkaidő bejegyzés létrehozásakor.",
     "controlEntriesTimeEntryModified": "Munkaidő bejegyzés módossítva.",
     "errorWhileModifyingTimeEntry": "Hiba történt a munkaidő bejegyzés módosításakor.",
+    "controlEntriesTimeEntryRemoved": "Munkaidő bejegyzés eltávolítva.",
+    "errorWhileRemovingTimeEntry": "Hiba történt a munkaidő bejegyzés eltávolításakor.",
     "controlEntryProject": "Projekt",
     "controlEntryNotes": "Megjegyzések",
     "controlEntryTags": "Címkék",
