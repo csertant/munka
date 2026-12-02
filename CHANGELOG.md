@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- Added a link to the Privacy Policy in the Settings page.
+
 ### Fixed
 
 - Use spacing instead of multiple SizedBoxes in Rows and Columns.

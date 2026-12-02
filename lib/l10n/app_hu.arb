@@ -56,6 +56,7 @@
     "settingsLanguageOptionHungarian": "magyar",
     "settingsLanguageOptionEnglish": "angol",
     "settingsLanguageOptionUnknown": "ismeretlen",
+    "settingsMetadataPrivacyPolicyLabel": "Adatvédelmi Nyilatkozat",
     "settingsMetadataVersionLabel": "App verzió: {version}",
     "@settingsMetadataVersionLabel": {
         "placeholders": {
