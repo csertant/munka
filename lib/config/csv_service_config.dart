@@ -11,10 +11,13 @@ class CsvServiceConfig {
   static final defaults = CsvServiceConfig(
     fieldDelimiter: ';',
     fileNameProvider: (timestamp) =>
-        'munka_${AppDateFormat.yMMDDHHmmForExport.format(timestamp)}.csv',
+        '$fileNamePrefix${AppDateFormat.yMMDDHHmmForExport.format(timestamp)}'
+        '.csv',
     mimeType: 'text/csv',
     schemaVersion: 1,
   );
+
+  static const fileNamePrefix = 'munka_';
 
   final String fieldDelimiter;
   final String Function(DateTime) fileNameProvider;

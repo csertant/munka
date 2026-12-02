@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 - Buttons not visible on DatePickers and TimePickers.
 - Dial hands not visible on TimePickers.
 - Wrong DateTime format in filenames when exporting to CSV.
+- Clean up of temporary CSV files on app start.
 
 ## [1.0.0] - 2026-11-30
 

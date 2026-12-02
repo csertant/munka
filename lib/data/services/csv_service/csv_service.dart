@@ -19,7 +19,10 @@ class CsvService {
       final files = directory.listSync();
 
       for (final file in files) {
-        if (file is File && file.path.endsWith('.csv')) {
+        final name = file.uri.pathSegments.last;
+        if (file is File &&
+            name.startsWith(CsvServiceConfig.fileNamePrefix) &&
+            file.path.endsWith('.csv')) {
           await file.delete();
         }
       }

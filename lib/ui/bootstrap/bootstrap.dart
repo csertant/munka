@@ -6,6 +6,7 @@ import '../../app.dart';
 import '../../data/managers/session/session_manager.dart';
 import '../../data/repositories/profile/profile_repository.dart';
 import '../../data/repositories/settings/settings_repository.dart';
+import '../../data/repositories/timeentries/timeentries_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../core/widgets/custom_error_indicator.dart';
 import 'bootstrap_viewmodel.dart';
@@ -26,6 +27,7 @@ class _BootstrapState extends State<Bootstrap> {
     _bootstrapViewModel = BootstrapViewModel(
       settingsRepository: context.read<SettingsRepository>(),
       profileRepository: context.read<ProfileRepository>(),
+      timeEntriesRepository: context.read<TimeEntriesRepository>(),
       sessionManager: context.read<SessionManager>(),
     );
   }
