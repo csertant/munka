@@ -60,6 +60,7 @@ class _ControlEntriesScreenState extends State<ControlEntriesScreen> {
         text: widget.viewModel.isEditing
             ? localizations.controlEntriesEditScreenTitle
             : localizations.controlEntriesNewScreenTitle,
+        withBackButton: true,
       ),
       body: ListenableBuilder(
         listenable: widget.viewModel.load,

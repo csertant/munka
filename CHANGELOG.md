@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-12-06
+
+### Added
+
+### Fixed
+
+- Change back button icon to be consistent with the rest of the app.
+
 ## [1.1.0] - 2026-12-02
 
 ### Added

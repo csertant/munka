@@ -46,7 +46,10 @@ class _ShareScreenState extends State<ShareScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: CustomAppBar.text(text: localizations.shareScreenTitle),
+      appBar: CustomAppBar.text(
+        text: localizations.shareScreenTitle,
+        withBackButton: true,
+      ),
       body: ListenableBuilder(
         listenable: widget.viewModel.load,
         builder: (context, child) {

@@ -49,6 +49,7 @@ class _SettingsScreenState extends State<SettingsProfilesScreen> {
         text: widget.viewModel.isEditing
             ? localizations.settingsProfilesEditScreenTitle
             : localizations.settingsProfilesNewScreenTitle,
+        withBackButton: true,
       ),
       body: ListenableBuilder(
         listenable: widget.viewModel.load,

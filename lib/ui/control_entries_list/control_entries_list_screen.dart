@@ -22,6 +22,7 @@ class _ControlEntriesListScreenState extends State<ControlEntriesListScreen> {
     return Scaffold(
       appBar: CustomAppBar.text(
         text: localizations.controlEntriesListScreenTitle,
+        withBackButton: true,
       ),
       body: ListenableBuilder(
         listenable: widget.viewModel.load,
