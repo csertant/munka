@@ -145,10 +145,13 @@ class _ControlEntriesScreenState extends State<ControlEntriesScreen> {
     if (_formKey.currentState?.validate() ?? false) {
       if (isEditing) {
         await widget.viewModel.modifyTimeEntry.execute();
+        if (context.mounted && widget.viewModel.modifyTimeEntry.completed) {
+          Navigator.of(context).maybePop();
+        }
       } else {
         await widget.viewModel.createTimeEntry.execute();
-        if (context.mounted && !isEditing) {
-          Navigator.of(context).pop();
+        if (context.mounted && widget.viewModel.createTimeEntry.completed) {
+          Navigator.of(context).maybePop();
         }
       }
     }

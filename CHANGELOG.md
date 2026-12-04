@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - Change back button icon to be consistent with the rest of the app.
+- Navigate back to the previous screen after creating or modifying a time entry or a profile.
 
 ## [1.1.0] - 2026-12-02
 

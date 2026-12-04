@@ -136,10 +136,13 @@ class _SettingsScreenState extends State<SettingsProfilesScreen> {
     if (_formKey.currentState?.validate() ?? false) {
       if (isEditing) {
         await widget.viewModel.modifyProfile.execute();
+        if (context.mounted && widget.viewModel.modifyProfile.completed) {
+          Navigator.of(context).maybePop();
+        }
       } else {
         await widget.viewModel.createProfile.execute();
-        if (context.mounted && !isEditing) {
-          Navigator.of(context).pop();
+        if (context.mounted && widget.viewModel.createProfile.completed) {
+          Navigator.of(context).maybePop();
         }
       }
     }
