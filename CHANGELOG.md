@@ -6,6 +6,9 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- Now you can filter time entries by date range in the Share screen.
+- Share screen now shows the number of time entries that will be exported in the button label.
+
 ### Fixed
 
 - Change back button icon to be consistent with the rest of the app.

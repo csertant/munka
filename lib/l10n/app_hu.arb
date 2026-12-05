@@ -70,6 +70,8 @@
     "shareScreenTitle": "Megosztás",
     "shareLoadErrorTitle": "Hiba történt a megosztás képernyő betöltésekor.",
     "shareDetails": "Exportáld a munkaidő bejegyzéseidet CSV fájlként, és oszd meg e-mailben, üzenetküldő alkalmazásokban vagy más elérhető lehetőségeken keresztül.",
+    "shareDateTimeFromLabel": "Mettől",
+    "shareDateTimeUntilLabel": "Meddig",
     "shareTimeEntriesExported": "Munkaidő bejegyzések sikeresen exportálva.",
     "errorWhileExportingTimeEntries": "Hiba történt a munkaidő bejegyzések exportálása során.",
     "statsScreenTitle": "Statisztika",
@@ -84,6 +86,15 @@
     "buttonLabelStop": "Leállítás",
     "buttonLabelAdd": "Hozzáadás",
     "buttonLabelShare": "Megosztás",
+    "buttonLabelShareWithCount": "({count}) exportálása",
+    "@buttonLabelShareWithCount": {
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "5"
+            }
+        }
+    },
     "buttonLabelDay": "Nap",
     "buttonLabelWeek": "Hét",
     "buttonLabelMonth": "Hónap",

@@ -112,6 +112,10 @@ abstract final class AppDateUtils {
     return DateTime(1998, 11, 11);
   }
 
+  static DateTime oneWeekAgo() {
+    return DateTime.now().subtract(const Duration(days: 7));
+  }
+
   static DateTime lastPossibleDate() {
     return DateTime.now().add(const Duration(days: 365));
   }

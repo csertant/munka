@@ -23,6 +23,9 @@ class ShareViewModel extends ChangeNotifier {
           notifyListeners();
         });
 
+    _exportFrom = AppDateUtils.oneWeekAgo();
+    _exportUntil = DateTime.now();
+
     unawaited(load.execute());
   }
 
@@ -31,11 +34,17 @@ class ShareViewModel extends ChangeNotifier {
   late StreamSubscription<List<TimeEntry>> _timeEntriesSubscription;
 
   List<TimeEntry> _timeEntries = [];
+  List<TimeEntry> _filteredTimeEntries = [];
+  late DateTime _exportFrom;
+  late DateTime _exportUntil;
 
   late Command0<void> load;
   late Command0<void> exportTimeEntriesToCsv;
 
   List<TimeEntry> get timeEntries => _timeEntries;
+  int get filteredTimeEntriesCount => _filteredTimeEntries.length;
+  DateTime? get exportFrom => _exportFrom;
+  DateTime? get exportUntil => _exportUntil;
 
   Future<Result<void>> _load() async {
     try {
@@ -49,6 +58,7 @@ class ShareViewModel extends ChangeNotifier {
       switch (timeEntriesResult) {
         case Ok<List<TimeEntry>>():
           _timeEntries = timeEntriesResult.value;
+          _filterTimeEntries();
           return const Result.ok(null);
         case Error<List<TimeEntry>>():
           return Result.error(timeEntriesResult.error);
@@ -60,8 +70,13 @@ class ShareViewModel extends ChangeNotifier {
 
   Future<Result<void>> _exportTimeEntriesToCsv() async {
     try {
+      if (_filteredTimeEntries.isEmpty) {
+        return Result.error(
+          NotFoundError('No time entries found for the selected date range.'),
+        );
+      }
       final exportResult = await _timeEntriesRepository.exportTimeEntriesToCsv(
-        timeEntries: _timeEntries,
+        timeEntries: _filteredTimeEntries,
       );
       switch (exportResult) {
         case Ok<void>():
@@ -72,6 +87,35 @@ class ShareViewModel extends ChangeNotifier {
     } finally {
       notifyListeners();
     }
+  }
+
+  void _filterTimeEntries() {
+    _filteredTimeEntries = _timeEntries
+        .where(
+          (entry) =>
+              entry.startedAt.isAfter(_exportFrom) &&
+              entry.endedAt != null &&
+              entry.endedAt!.isBefore(_exportUntil),
+        )
+        .toList();
+  }
+
+  void setExportFrom(DateTime? value) {
+    if (value == null) {
+      return;
+    }
+    _exportFrom = value;
+    _filterTimeEntries();
+    notifyListeners();
+  }
+
+  void setExportUntil(DateTime? value) {
+    if (value == null) {
+      return;
+    }
+    _exportUntil = value;
+    _filterTimeEntries();
+    notifyListeners();
   }
 
   Future<void> _onSessionChanged() async {

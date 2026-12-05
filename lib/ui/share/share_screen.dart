@@ -15,6 +15,8 @@ class ShareScreen extends StatefulWidget {
 }
 
 class _ShareScreenState extends State<ShareScreen> {
+  final _formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     super.initState();
@@ -71,25 +73,41 @@ class _ShareScreenState extends State<ShareScreen> {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(AppDimensions.paddingMedium),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: AppDimensions.paddingLarge,
-                  children: [
-                    const CustomIcon(
-                      iconPath: CustomIcons.share,
-                      size: AppDimensions.iconSizeLarge,
-                    ),
-                    Text(
-                      localizations.shareDetails,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    OutlinedButton(
-                      onPressed:
-                          widget.viewModel.exportTimeEntriesToCsv.execute,
-                      child: Text(localizations.buttonLabelShare),
-                    ),
-                  ],
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: AppDimensions.paddingLarge,
+                    children: [
+                      const CustomIcon(
+                        iconPath: CustomIcons.share,
+                        size: AppDimensions.iconSizeLarge,
+                      ),
+                      Text(
+                        localizations.shareDetails,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      CustomDateTimeField(
+                        labelText: localizations.shareDateTimeFromLabel,
+                        initialValue: widget.viewModel.exportFrom,
+                        onChanged: widget.viewModel.setExportFrom,
+                      ),
+                      CustomDateTimeField(
+                        labelText: localizations.shareDateTimeUntilLabel,
+                        initialValue: widget.viewModel.exportUntil,
+                        onChanged: widget.viewModel.setExportUntil,
+                      ),
+                      OutlinedButton(
+                        onPressed: () => _onExportButtonPressed(context),
+                        child: Text(
+                          localizations.buttonLabelShareWithCount(
+                            widget.viewModel.filteredTimeEntriesCount,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
@@ -97,6 +115,12 @@ class _ShareScreenState extends State<ShareScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _onExportButtonPressed(BuildContext context) async {
+    if (_formKey.currentState?.validate() ?? false) {
+      await widget.viewModel.exportTimeEntriesToCsv.execute();
+    }
   }
 
   void _onExportTimeEntriesToCsvResult() {

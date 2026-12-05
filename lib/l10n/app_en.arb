@@ -70,6 +70,8 @@
     "shareScreenTitle": "Share",
     "shareLoadErrorTitle": "An error occurred while loading the share screen.",
     "shareDetails": "Export your time entries as a CSV file and share it via email, messaging apps, or other available options.",
+    "shareDateTimeFromLabel": "From",
+    "shareDateTimeUntilLabel": "Until",
     "shareTimeEntriesExported": "Time entries exported successfully.",
     "errorWhileExportingTimeEntries": "An error occurred while exporting time entries.",
     "statsScreenTitle": "Stats",
@@ -84,6 +86,15 @@
     "buttonLabelStop": "Stop",
     "buttonLabelAdd": "Add",
     "buttonLabelShare": "Share",
+    "buttonLabelShareWithCount": "Export ({count})",
+    "@buttonLabelShareWithCount": {
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "5"
+            }
+        }
+    },
     "buttonLabelDay": "Day",
     "buttonLabelWeek": "Week",
     "buttonLabelMonth": "Month",
