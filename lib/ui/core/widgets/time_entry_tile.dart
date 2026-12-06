@@ -22,7 +22,7 @@ class TimeEntryTile extends StatelessWidget {
     );
     final formattedStartEnd = [
       AppDateFormat.yMMddHHmm.format(timeEntry.startedAt),
-      AppDateFormat.yMMddHHmm.format(timeEntry.endedAt!),
+      AppDateFormat.ddHHmm.format(timeEntry.endedAt!),
     ].join(' - ');
 
     return Padding(
@@ -33,6 +33,7 @@ class TimeEntryTile extends StatelessWidget {
         0,
       ),
       child: ListTile(
+        isThreeLine: true,
         onTap: () =>
             context.go(Routes.controlEntriesEdit(timeEntry.id.toString())),
         shape: RoundedRectangleBorder(
@@ -43,7 +44,16 @@ class TimeEntryTile extends StatelessWidget {
           timeEntry.project ?? localizations.controlProjectEmptyPlaceholder,
           style: theme.textTheme.titleMedium,
         ),
-        subtitle: Text(formattedStartEnd, style: theme.textTheme.bodyMedium),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              timeEntry.notes ?? localizations.controlNotesEmptyPlaceholder,
+              style: theme.textTheme.bodyMedium,
+            ),
+            Text(formattedStartEnd, style: theme.textTheme.bodyMedium),
+          ],
+        ),
         trailing: Text(
           '+ $formattedDuration h',
           style: theme.textTheme.titleMedium!.copyWith(

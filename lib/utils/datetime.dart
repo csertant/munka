@@ -16,6 +16,7 @@ abstract final class AppDateFormat {
   // Keep naming consistent with the intl package's formatting patterns.
   // ignore: non_constant_identifier_names
   static final HHmm = DateFormat('HH:mm');
+  static final ddHHmm = DateFormat('dd. HH:mm');
 
   static final hungarianDayAbbreviation = DateFormat.E('hu');
   static final englishDayAbbreviation = DateFormat.E('en');
