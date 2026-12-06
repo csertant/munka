@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../../utils/utils.dart';
 import '../core/themes/dimensions.dart';
 import '../core/widgets/widgets.dart';
 import 'settings_profiles_viewmodel.dart';
@@ -115,6 +116,24 @@ class _SettingsScreenState extends State<SettingsProfilesScreen> {
                         value: widget.viewModel.isDefaultProfile,
                         onChanged: widget.viewModel.setIsDefault,
                       ),
+                      if (widget.viewModel.isEditing)
+                        Text(
+                          localizations.settingsProfileCreatedAt(
+                            AppDateFormat.yMMddHHmm.format(
+                              profile?.createdAt ?? DateTime.now(),
+                            ),
+                          ),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      if (widget.viewModel.isEditing)
+                        Text(
+                          localizations.settingsProfileModifiedAt(
+                            AppDateFormat.yMMddHHmm.format(
+                              profile?.updatedAt ?? DateTime.now(),
+                            ),
+                          ),
+                          style: theme.textTheme.bodySmall,
+                        ),
                       const SizedBox(height: AppDimensions.paddingMedium),
                       OutlinedButton(
                         onPressed: () => _onSaveButtonPressed(context),

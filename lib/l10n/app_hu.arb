@@ -44,6 +44,24 @@
     "errorWhileRemovingProfile": "Hiba történt a profil eltávolításakor.",
     "settingsProfileName": "Név",
     "settingsProfileDescription": "Leírás",
+    "settingsProfileCreatedAt": "Létrehozva: {date}",
+    "@settingsProfileCreatedAt": {
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "2023.01.01. 12:00"
+            }
+        }
+    },
+    "settingsProfileModifiedAt": "Módosítva: {date}",
+    "@settingsProfileModifiedAt": {
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "2023.01.01. 12:00"
+            }
+        }
+    },
     "settingsProfileIsDefault": "Legyen ez az alapértelmezett profil",
     "settingsLoadErrorTitle": "Hiba történt a beállítások betöltésekor.",
     "settingsThemeTitle": "Téma",

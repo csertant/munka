@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 - Now you can filter time entries by date range in the Share screen.
 - Share screen now shows the number of time entries that will be exported in the button label.
 - Reshape the time entry tile to show the notes and the start-end time range in a more readable format.
+- Display created and modified timestamps for profiles.
 
 ### Fixed
 

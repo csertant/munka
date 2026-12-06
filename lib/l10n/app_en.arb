@@ -44,6 +44,24 @@
     "errorWhileRemovingProfile": "An error occurred while removing the profile.",
     "settingsProfileName": "Name",
     "settingsProfileDescription": "Description",
+    "settingsProfileCreatedAt": "Created at: {date}",
+    "@settingsProfileCreatedAt": {
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "2023.01.01. 12:00"
+            }
+        }
+    },
+    "settingsProfileModifiedAt": "Modified at: {date}",
+    "@settingsProfileModifiedAt": {
+        "placeholders": {
+            "date": {
+                "type": "String",
+                "example": "2023.01.01. 12:00"
+            }
+        }
+    },
     "settingsProfileIsDefault": "Set as default profile",
     "settingsLoadErrorTitle": "An error occurred while loading the settings screen.",
     "settingsThemeTitle": "Theme",
