@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/themes/dimensions.dart';
+import '../../core/widgets/widgets.dart';
 
 class SettingsRadioGroup<T> extends StatelessWidget {
   const SettingsRadioGroup({
@@ -43,10 +44,8 @@ class SettingsRadioGroup<T> extends StatelessWidget {
         groupValue: selectedOption,
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: theme.textTheme.titleMedium),
-            Text(subtitle, style: theme.textTheme.bodyMedium),
+            CustomHeader(title: title, subtitle: subtitle),
             const SizedBox(height: AppDimensions.paddingSmall),
             ...options.map(
               (option) => RadioListTile<T>(

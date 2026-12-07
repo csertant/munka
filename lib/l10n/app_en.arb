@@ -74,6 +74,8 @@
     "settingsLanguageOptionHungarian": "hungarian",
     "settingsLanguageOptionEnglish": "english",
     "settingsLanguageOptionUnknown": "unknown",
+    "settingsContactTitle": "Contact",
+    "settingsContactSubtitle": "If you have any questions, feedback, or suggestions, please send us an email.",
     "settingsMetadataPrivacyPolicyLabel": "Privacy Policy",
     "settingsMetadataVersionLabel": "App version: {version}",
     "@settingsMetadataVersionLabel": {
@@ -104,6 +106,7 @@
     "buttonLabelStop": "Stop",
     "buttonLabelAdd": "Add",
     "buttonLabelShare": "Share",
+    "buttonLabelSendMail": "Send email",
     "buttonLabelShareWithCount": "Export ({count})",
     "@buttonLabelShareWithCount": {
         "placeholders": {

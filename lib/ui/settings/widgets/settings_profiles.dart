@@ -134,20 +134,11 @@ class SettingsProfiles extends StatelessWidget {
         border: _buildBorderForNewProfile(context, hasOtherProfiles),
         borderRadius: borderRadiusForNewProfile,
       ),
-      child: InkWell(
-        onTap: onNewProfile,
+      child: CustomActionButton(
         borderRadius: borderRadiusForNewProfile,
-        child: Padding(
-          padding: const EdgeInsets.all(AppDimensions.paddingMedium),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: AppDimensions.paddingMedium,
-            children: [
-              const CustomIcon(iconPath: CustomIcons.userAdd),
-              Text(localizations.settingsProfileNewProfile),
-            ],
-          ),
-        ),
+        onTap: onNewProfile,
+        title: localizations.settingsProfileNewProfile,
+        iconPath: CustomIcons.userAdd,
       ),
     );
   }

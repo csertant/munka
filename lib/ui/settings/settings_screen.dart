@@ -6,8 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../l10n/utils.dart';
 import '../../routing/routes.dart';
+import '../../utils/utils.dart';
 import '../core/widgets/widgets.dart';
 import 'settings_viewmodel.dart';
+import 'widgets/settings_action.dart';
 import 'widgets/settings_metadata.dart';
 import 'widgets/settings_profiles.dart';
 import 'widgets/settings_radio_group.dart';
@@ -115,6 +117,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         );
                       }
                     },
+                  ),
+                  SettingsAction(
+                    title: localizations.settingsContactTitle,
+                    subtitle: localizations.settingsContactSubtitle,
+                    actionTitle: localizations.buttonLabelSendMail,
+                    iconPath: CustomIcons.mail,
+                    onTap: () => safeLaunchUrl(
+                      url: Uri.parse('mailto:nosebitestudios@gmail.com'),
+                    ),
                   ),
                   SettingsMetadata(
                     versionString: widget.viewModel.versionString,

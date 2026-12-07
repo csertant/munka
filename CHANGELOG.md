@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.0] - 2026-12-XX
+
+### Added
+
+- Added a new button in the Settings screen to easily contact the developer via email for feedback, suggestions, or bug reports.
+
 ## [1.2.0] - 2026-12-06
 
 ### Added

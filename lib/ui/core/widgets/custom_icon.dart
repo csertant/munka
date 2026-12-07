@@ -25,6 +25,7 @@ abstract class CustomIcons {
   static const list = '$_basePath/list.svg';
   static const share = '$_basePath/share.svg';
   static const check = '$_basePath/check.svg';
+  static const mail = '$_basePath/mail.svg';
 
   static const day = '$_basePath/day.svg';
   static const week = '$_basePath/week.svg';

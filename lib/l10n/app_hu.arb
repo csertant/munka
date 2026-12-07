@@ -74,6 +74,8 @@
     "settingsLanguageOptionHungarian": "magyar",
     "settingsLanguageOptionEnglish": "angol",
     "settingsLanguageOptionUnknown": "ismeretlen",
+    "settingsContactTitle": "Kapcsolatfelvétel",
+    "settingsContactSubtitle": "Ha bármilyen kérdésed, észrevételed vagy javaslatod van, írj nekünk e-mailt.",
     "settingsMetadataPrivacyPolicyLabel": "Adatvédelmi Nyilatkozat",
     "settingsMetadataVersionLabel": "App verzió: {version}",
     "@settingsMetadataVersionLabel": {
@@ -104,6 +106,7 @@
     "buttonLabelStop": "Leállítás",
     "buttonLabelAdd": "Hozzáadás",
     "buttonLabelShare": "Megosztás",
+    "buttonLabelSendMail": "E-mail küldése",
     "buttonLabelShareWithCount": "({count}) exportálása",
     "@buttonLabelShareWithCount": {
         "placeholders": {
