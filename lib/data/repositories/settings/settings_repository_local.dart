@@ -78,6 +78,29 @@ class SettingsRepositoryLocal extends SettingsRepository {
     }
   }
 
+  @override
+  Future<Result<void>> updateDurationFormat({
+    required String durationFormat,
+  }) async {
+    final loadResult = await load();
+    switch (loadResult) {
+      case Ok<void>():
+        final updatedAppSettings = _appSettings.copyWith(
+          durationFormat: durationFormat,
+        );
+        final saveResult = await _sharedPreferencesService.saveAppSettings(
+          appSettings: updatedAppSettings,
+        );
+        if (saveResult is Ok<void>) {
+          _appSettings = updatedAppSettings;
+          notifyListeners();
+        }
+        return saveResult;
+      case Error<void>():
+        return loadResult;
+    }
+  }
+
   Future<Result<AppSettings>> _getAppSettingsOrDefault() async {
     final appSettingsResult = await _sharedPreferencesService.getAppSettings();
     switch (appSettingsResult) {

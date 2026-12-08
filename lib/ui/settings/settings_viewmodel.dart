@@ -21,6 +21,7 @@ class SettingsViewModel extends ChangeNotifier {
     load = Command0(_load);
     updateTheme = Command1(_updateTheme);
     updateLanguage = Command1(_updateLanguage);
+    updateDurationFormat = Command1(_updateDurationFormat);
     removeProfile = Command1(_removeProfile);
     switchProfile = Command1(_switchProfile);
 
@@ -46,18 +47,21 @@ class SettingsViewModel extends ChangeNotifier {
   late Command0<void> load;
   late Command1<void, ThemeMode> updateTheme;
   late Command1<void, String> updateLanguage;
+  late Command1<void, String> updateDurationFormat;
   late Command1<void, Profile> removeProfile;
   late Command1<void, Profile> switchProfile;
 
   AppSettings get appSettings => _settingsRepository.appSettings;
   ThemeMode get themeMode => appSettings.themeMode;
   String get language => appSettings.languageCode;
+  String get durationFormat => appSettings.durationFormat;
   Profile get activeProfile => _profiles.firstWhere(
     (profile) => profile.id == _sessionManager.profileId,
   );
   List<Profile> get profiles => UnmodifiableListView(_profiles);
   List<Locale> get availableLocales => AppLocalizations.supportedLocales;
   List<ThemeMode> get availableThemes => ThemeMode.values;
+  List<String> get availableDurationFormats => AppDurationFormat.values;
   String get versionString => _settingsRepository.versionString;
 
   Future<Result<void>> _load() async {
@@ -74,6 +78,12 @@ class SettingsViewModel extends ChangeNotifier {
 
   Future<Result<void>> _updateLanguage(String languageCode) {
     return _settingsRepository.updateLanguage(languageCode: languageCode);
+  }
+
+  Future<Result<void>> _updateDurationFormat(String durationFormat) {
+    return _settingsRepository.updateDurationFormat(
+      durationFormat: durationFormat,
+    );
   }
 
   Future<Result<void>> _switchProfile(Profile profile) {

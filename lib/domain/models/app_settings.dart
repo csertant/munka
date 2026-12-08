@@ -11,10 +11,18 @@ class AppLanguage {
   static const String en = 'en';
 }
 
+class AppDurationFormat {
+  static const String decimal = 'decimal';
+  static const String hoursMinutes = 'hours_minutes';
+
+  static const List<String> values = [decimal, hoursMinutes];
+}
+
 @freezed
 abstract class AppSettings with _$AppSettings {
   const factory AppSettings({
     @Default(AppLanguage.hu) String languageCode,
+    @Default(AppDurationFormat.decimal) String durationFormat,
     @Default(ThemeMode.system) ThemeMode themeMode,
   }) = _AppSettings;
 

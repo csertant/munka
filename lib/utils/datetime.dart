@@ -39,26 +39,26 @@ abstract final class AppDateUtils {
     final duration = end.difference(start);
     final decimalHours = duration.inMinutes / 60.0;
 
-    return decimalHours.toStringAsFixed(2);
+    return '+ ${decimalHours.toStringAsFixed(2)} h';
   }
 
   static String formatHoursDecimal(double hours) {
-    return hours.toStringAsFixed(2);
+    return '+ ${hours.toStringAsFixed(2)} h';
   }
 
   static String formatDurationHoursMinutes(DateTime start, DateTime end) {
     final duration = end.difference(start);
     final hours = duration.inHours;
-    final minutes = duration.inMinutes.remainder(60);
+    final minutes = duration.inMinutes.remainder(60).toString().padLeft(2, '0');
 
-    return '$hours:$minutes';
+    return '+ $hours:$minutes';
   }
 
   static String formatHoursMinutes(double hours) {
     final wholeHours = hours.floor();
     final minutes = ((hours - wholeHours) * 60).round();
 
-    return '$wholeHours:${minutes.toString().padLeft(2, '0')}';
+    return '+ $wholeHours:${minutes.toString().padLeft(2, '0')}';
   }
 
   static DateTimeRange weekRange(int offset) {

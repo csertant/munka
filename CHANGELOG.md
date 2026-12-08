@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Added a new button in the Settings screen to easily contact the developer via email for feedback, suggestions, or bug reports.
+- You can now set the format of the durations displayed to either decimal hours (e.g., 1.5) or HH:MM (e.g., 01:30) in the Settings screen.
 
 ## [1.2.0] - 2026-12-06
 

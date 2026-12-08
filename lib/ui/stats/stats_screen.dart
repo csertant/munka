@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import '../../data/repositories/settings/settings_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../core/themes/dimensions.dart';
 import '../core/widgets/widgets.dart';
@@ -21,6 +23,7 @@ class _StatsScreenState extends State<StatsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final appSettings = context.watch<SettingsRepository>().appSettings;
     return Scaffold(
       appBar: CustomAppBar.text(text: localizations.statsScreenTitle),
       body: ListenableBuilder(
@@ -51,6 +54,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   stepBackward: widget.viewModel.stepBackward,
                   stepForward: widget.viewModel.stepForward,
                   canGoForward: widget.viewModel.canGoForward,
+                  durationFormat: appSettings.durationFormat,
                 ),
                 Expanded(
                   child: StatsChart(
@@ -59,6 +63,7 @@ class _StatsScreenState extends State<StatsScreen> {
                     stepForward: widget.viewModel.stepForward,
                     granularity: widget.viewModel.granularity,
                     maxHours: widget.viewModel.maxHours,
+                    durationFormat: appSettings.durationFormat,
                   ),
                 ),
                 StatsGranularityButton(

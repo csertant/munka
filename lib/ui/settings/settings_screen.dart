@@ -83,6 +83,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                     },
                   ),
+                  SettingsRadioGroup<String>(
+                    title: localizations.settingsDurationFormatTitle,
+                    subtitle: localizations.settingsDurationFormatSubtitle,
+                    options: widget.viewModel.availableDurationFormats,
+                    optionLabels: widget.viewModel.availableDurationFormats
+                        .map((e) => mapDurationFormatToString(context, e))
+                        .toList(),
+                    selectedOption: widget.viewModel.durationFormat,
+                    onChanged: (durationFormat) {
+                      if (durationFormat != null) {
+                        unawaited(
+                          widget.viewModel.updateDurationFormat.execute(
+                            durationFormat,
+                          ),
+                        );
+                      }
+                    },
+                  ),
                   SettingsRadioGroup<ThemeMode>(
                     title: localizations.settingsThemeTitle,
                     subtitle: localizations.settingsThemeSubtitle,

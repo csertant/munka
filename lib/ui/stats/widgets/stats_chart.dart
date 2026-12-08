@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/models.dart';
+import '../../../utils/utils.dart';
 import '../../core/themes/dimensions.dart';
 
 class StatsChart extends StatelessWidget {
@@ -12,6 +13,7 @@ class StatsChart extends StatelessWidget {
     required this.stepForward,
     required this.granularity,
     required this.maxHours,
+    this.durationFormat = AppDurationFormat.decimal,
   });
 
   final List<StatsBucket> buckets;
@@ -19,6 +21,7 @@ class StatsChart extends StatelessWidget {
   final VoidCallback stepForward;
   final StatsGranularity granularity;
   final double maxHours;
+  final String durationFormat;
 
   @override
   Widget build(BuildContext context) {
@@ -51,8 +54,12 @@ class StatsChart extends StatelessWidget {
                 },
                 getTooltipItem: (group, groupIndex, rod, rodIndex) {
                   final bucket = buckets[group.x];
+                  final formattedHours =
+                      (durationFormat == AppDurationFormat.decimal)
+                      ? AppDateUtils.formatHoursDecimal(bucket.hours)
+                      : AppDateUtils.formatHoursMinutes(bucket.hours);
                   return BarTooltipItem(
-                    '${bucket.label}\n${bucket.hours.toStringAsFixed(2)} h',
+                    '${bucket.label}\n$formattedHours',
                     theme.textTheme.bodySmall!.copyWith(
                       color: theme.colorScheme.surface,
                     ),

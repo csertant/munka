@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../domain/models/models.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../utils/utils.dart';
 import '../../core/themes/dimensions.dart';
@@ -13,6 +14,7 @@ class StatsSummary extends StatelessWidget {
     required this.stepBackward,
     required this.stepForward,
     this.canGoForward = false,
+    this.durationFormat = AppDurationFormat.decimal,
   });
 
   final String title;
@@ -20,12 +22,15 @@ class StatsSummary extends StatelessWidget {
   final VoidCallback stepBackward;
   final VoidCallback stepForward;
   final bool canGoForward;
+  final String durationFormat;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final localizations = AppLocalizations.of(context)!;
-    final formattedTotalHours = AppDateUtils.formatHoursDecimal(totalHours);
+    final formattedTotalHours = (durationFormat == AppDurationFormat.decimal)
+        ? AppDateUtils.formatHoursDecimal(totalHours)
+        : AppDateUtils.formatHoursMinutes(totalHours);
     return Padding(
       padding: const EdgeInsets.all(AppDimensions.paddingMedium),
       child: Row(
@@ -41,7 +46,7 @@ class StatsSummary extends StatelessWidget {
             children: [
               Text(title, style: theme.textTheme.titleMedium),
               Text(
-                '$formattedTotalHours h',
+                formattedTotalHours,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],

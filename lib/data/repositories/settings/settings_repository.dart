@@ -13,4 +13,6 @@ abstract class SettingsRepository extends ChangeNotifier {
   Future<Result<void>> updateLanguage({required String languageCode});
 
   Future<Result<void>> updateTheme({required ThemeMode themeMode});
+
+  Future<Result<void>> updateDurationFormat({required String durationFormat});
 }

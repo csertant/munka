@@ -26,3 +26,15 @@ String mapLanguageCodeToString(BuildContext context, String languageCode) {
       return localizations.settingsLanguageOptionUnknown;
   }
 }
+
+String mapDurationFormatToString(BuildContext context, String format) {
+  final localizations = AppLocalizations.of(context)!;
+  switch (format) {
+    case AppDurationFormat.decimal:
+      return localizations.settingsDurationFormatOptionDecimal;
+    case AppDurationFormat.hoursMinutes:
+      return localizations.settingsDurationFormatOptionHoursMinutes;
+    default:
+      return localizations.settingsDurationFormatOptionDecimal;
+  }
+}
