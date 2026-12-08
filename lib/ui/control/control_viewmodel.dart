@@ -213,6 +213,7 @@ class ControlViewModel extends ChangeNotifier {
   @override
   Future<void> dispose() async {
     _sessionManager.removeListener(_onSessionChanged);
+    await _timeEntriesSubscription.cancel();
     await _activeEntrySubscription.cancel();
     _ticker?.cancel();
     super.dispose();

@@ -31,7 +31,6 @@ class TimeEntryTile extends StatelessWidget {
             timeEntry.startedAt,
             timeEntry.endedAt!,
           );
-    ;
     final formattedStartEnd = [
       AppDateFormat.yMMddHHmm.format(timeEntry.startedAt),
       AppDateFormat.ddHHmm.format(timeEntry.endedAt!),

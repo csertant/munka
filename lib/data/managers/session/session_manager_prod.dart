@@ -46,8 +46,8 @@ class SessionManagerProd extends ChangeNotifier implements SessionManager {
   }
 
   @override
-  Future<Result<void>> endSession() {
-    final removeResult = _databaseService.removeSession();
+  Future<Result<void>> endSession() async {
+    final removeResult = await _databaseService.removeSession();
     if (removeResult is Ok<void>) {
       _session = null;
       notifyListeners();
