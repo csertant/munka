@@ -130,9 +130,11 @@ class ShareViewModel extends ChangeNotifier {
   }
 
   @override
-  Future<void> dispose() async {
+  void dispose() {
     _sessionManager.removeListener(_onSessionChanged);
-    await _timeEntriesSubscription.cancel();
+    unawaited(_timeEntriesSubscription.cancel());
+    load.dispose();
+    exportTimeEntriesToCsv.dispose();
     super.dispose();
   }
 }

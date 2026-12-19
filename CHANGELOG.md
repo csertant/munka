@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - Fixed several issues with subscription management.
+- Fixed memory management issues.
 
 ## [1.2.0] - 2026-12-06
 

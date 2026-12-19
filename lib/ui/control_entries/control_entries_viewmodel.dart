@@ -143,8 +143,12 @@ class ControlEntriesViewModel extends ChangeNotifier {
   }
 
   @override
-  Future<void> dispose() async {
+  void dispose() {
     _sessionManager.removeListener(_onSessionChanged);
+    load.dispose();
+    createTimeEntry.dispose();
+    modifyTimeEntry.dispose();
+    removeTimeEntry.dispose();
     super.dispose();
   }
 }

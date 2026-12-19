@@ -102,6 +102,9 @@ class SettingsProfilesViewModel extends ChangeNotifier {
   void dispose() {
     nameController.dispose();
     descriptionController.dispose();
+    load.dispose();
+    createProfile.dispose();
+    modifyProfile.dispose();
     super.dispose();
   }
 }

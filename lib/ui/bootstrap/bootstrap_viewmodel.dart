@@ -53,4 +53,10 @@ class BootstrapViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  @override
+  void dispose() {
+    load.dispose();
+    super.dispose();
+  }
 }
