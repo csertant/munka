@@ -210,6 +210,48 @@ abstract final class AppTheme {
     ),
   );
 
+  static final _lightDatePickerTheme = DatePickerThemeData(
+    cancelButtonStyle: _lightCancelButtonStyle,
+    confirmButtonStyle: _lightConfirmButtonStyle,
+    headerHeadlineStyle: _textTheme.titleSmall,
+    inputDecorationTheme: InputDecorationThemeData(
+      floatingLabelStyle: _textTheme.bodyLarge!.copyWith(
+        color: AppColors.lightColorScheme.onSurface,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: AppColors.lightColorScheme.outlineVariant,
+        ),
+      ),
+    ),
+    todayForegroundColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
+        return null;
+      }
+      return AppColors.lightColorScheme.onSurface;
+    }),
+  );
+
+  static final _darkDatePickerTheme = DatePickerThemeData(
+    cancelButtonStyle: _darkCancelButtonStyle,
+    confirmButtonStyle: _darkConfirmButtonStyle,
+    headerHeadlineStyle: _textTheme.titleSmall,
+    inputDecorationTheme: InputDecorationThemeData(
+      floatingLabelStyle: _textTheme.bodyLarge!.copyWith(
+        color: AppColors.darkColorScheme.onSurface,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.darkColorScheme.outlineVariant),
+      ),
+    ),
+    todayForegroundColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
+        return null;
+      }
+      return AppColors.darkColorScheme.onSurface;
+    }),
+  );
+
   static final _ligthTextSelectionTheme = TextSelectionThemeData(
     cursorColor: AppColors.lightColorScheme.onSecondary,
     selectionColor: AppColors.lightColorScheme.shadow,
@@ -237,10 +279,7 @@ abstract final class AppTheme {
     switchTheme: _lightSwitchTheme,
     textTheme: _textTheme,
     textSelectionTheme: _ligthTextSelectionTheme,
-    datePickerTheme: DatePickerThemeData(
-      cancelButtonStyle: _lightCancelButtonStyle,
-      confirmButtonStyle: _lightConfirmButtonStyle,
-    ),
+    datePickerTheme: _lightDatePickerTheme,
     timePickerTheme: TimePickerThemeData(
       cancelButtonStyle: _lightCancelButtonStyle,
       confirmButtonStyle: _lightConfirmButtonStyle,
@@ -263,10 +302,7 @@ abstract final class AppTheme {
     switchTheme: _darkSwitchTheme,
     textTheme: _textTheme,
     textSelectionTheme: _darkTextSelectionTheme,
-    datePickerTheme: DatePickerThemeData(
-      cancelButtonStyle: _darkCancelButtonStyle,
-      confirmButtonStyle: _darkConfirmButtonStyle,
-    ),
+    datePickerTheme: _darkDatePickerTheme,
     timePickerTheme: TimePickerThemeData(
       cancelButtonStyle: _darkCancelButtonStyle,
       confirmButtonStyle: _darkConfirmButtonStyle,
