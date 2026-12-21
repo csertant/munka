@@ -39,6 +39,8 @@ abstract class CustomIcons {
   static const userAdd = '$_basePath/user_add.svg';
   static const userDelete = '$_basePath/user_delete.svg';
 
+  static const bug = '$_basePath/bug.svg';
+
   static const a = '$_basePathLetters/a.svg';
   static const b = '$_basePathLetters/b.svg';
   static const c = '$_basePathLetters/c.svg';

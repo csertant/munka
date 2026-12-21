@@ -1,7 +1,6 @@
 {
     "@@locale": "hu",
     "appTitle": "Múnka",
-    "bootstrapLoadErrorTitle": "Hiba történt az alkalmazás betöltése közben.",
     "navigationLabelStats": "Statisztika",
     "navigationLabelControl": "Vezérlés",
     "navigationLabelSettings": "Beállítások",

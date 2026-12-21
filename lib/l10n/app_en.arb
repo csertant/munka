@@ -1,7 +1,6 @@
 {
     "@@locale": "en",
     "appTitle": "Múnka",
-    "bootstrapLoadErrorTitle": "An error occurred while loading the application.",
     "navigationLabelStats": "Stats",
     "navigationLabelControl": "Control",
     "navigationLabelSettings": "Settings",
