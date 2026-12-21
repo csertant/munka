@@ -13,6 +13,7 @@ All notable changes to this project will be documented in this file.
 
 - Fixed several issues with subscription management.
 - Fixed memory management issues.
+- Fixed DatePicker and TimePicker dialogs not displaying correctly on some devices.
 
 ## [1.2.0] - 2026-12-06
 

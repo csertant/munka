@@ -20,7 +20,7 @@ abstract final class AppTheme {
 
     //Currently unused
     headlineLarge: _baseTextStyle.copyWith(color: Colors.deepPurple),
-    headlineMedium: _baseTextStyle.copyWith(color: Colors.deepPurple),
+    headlineMedium: _baseTextStyle.copyWith(fontSize: 32),
     headlineSmall: _baseTextStyle.copyWith(color: Colors.deepPurple),
 
     titleLarge: _baseTextStyle.copyWith(fontSize: 20),
@@ -213,7 +213,7 @@ abstract final class AppTheme {
   static final _lightDatePickerTheme = DatePickerThemeData(
     cancelButtonStyle: _lightCancelButtonStyle,
     confirmButtonStyle: _lightConfirmButtonStyle,
-    headerHeadlineStyle: _textTheme.titleSmall,
+    headerHeadlineStyle: _textTheme.headlineMedium,
     inputDecorationTheme: InputDecorationThemeData(
       floatingLabelStyle: _textTheme.bodyLarge!.copyWith(
         color: AppColors.lightColorScheme.onSurface,
@@ -235,7 +235,7 @@ abstract final class AppTheme {
   static final _darkDatePickerTheme = DatePickerThemeData(
     cancelButtonStyle: _darkCancelButtonStyle,
     confirmButtonStyle: _darkConfirmButtonStyle,
-    headerHeadlineStyle: _textTheme.titleSmall,
+    headerHeadlineStyle: _textTheme.headlineMedium,
     inputDecorationTheme: InputDecorationThemeData(
       floatingLabelStyle: _textTheme.bodyLarge!.copyWith(
         color: AppColors.darkColorScheme.onSurface,
@@ -284,6 +284,7 @@ abstract final class AppTheme {
       cancelButtonStyle: _lightCancelButtonStyle,
       confirmButtonStyle: _lightConfirmButtonStyle,
       dialHandColor: AppColors.lightColorScheme.onTertiary,
+      hourMinuteTextStyle: _textTheme.headlineMedium,
     ),
   );
 
@@ -307,6 +308,7 @@ abstract final class AppTheme {
       cancelButtonStyle: _darkCancelButtonStyle,
       confirmButtonStyle: _darkConfirmButtonStyle,
       dialHandColor: AppColors.darkColorScheme.onTertiary,
+      hourMinuteTextStyle: _textTheme.headlineMedium,
     ),
   );
 }
